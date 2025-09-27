@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="Index.css">
+
+</head>
+
+<body>
+
+  <div class="container">
+    <h1 class="title">Himanshu Patel</h1>
+    <h2>Generate <br><span class="highlight"><u>Strong Password</u></span></h2>
+    <div class="input-wrapper">
+      <input type="text" id="password" placeholder="Password" readonly />
+      <button class="copy-btn" onclick="copyPassword()">📋</button>
+    </div>
+    <br />
+    <button class="generate" onclick="generatePassword()">⚡ Generate Password</button>
+  </div>
+
+  <script>
+    function generatePassword() {
+      const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const lower = "abcdefghijklmnopqrstuvwxyz";
+      const digits = "0123456789";
+      const symbols = "!@#$%^&*()_+";
+      const all = upper + lower + digits + symbols;
+
+      let password = [
+        upper[Math.floor(Math.random() * upper.length)],
+        lower[Math.floor(Math.random() * lower.length)],
+        digits[Math.floor(Math.random() * digits.length)],
+        symbols[Math.floor(Math.random() * symbols.length)]
+      ];
+
+      for (let i = 4; i < 12; i++) {
+        password.push(all[Math.floor(Math.random() * all.length)]);
+      }
+
+      // Shuffle the password array
+      password = password.sort(() => Math.random() - 0.5).join('');
+      document.getElementById("password").value = password;
+    }
+
+    function copyPassword() {
+      const passwordField = document.getElementById("password");
+      passwordField.select();
+      passwordField.setSelectionRange(0, 99999); // For mobile
+      navigator.clipboard.writeText(passwordField.value);
+      alert("Password copied to clipboard!");
+    }
+  </script>
+</body>
+
+</html>
